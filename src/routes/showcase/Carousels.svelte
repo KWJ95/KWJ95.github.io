@@ -1,5 +1,14 @@
 <script lang="ts">
-	let elemCarousel: HTMLDivElement;
+	import { asset } from '$app/paths';
+
+	let elemCarousel: HTMLDivElement | undefined = $state();
+
+	function bindCarousel(node: HTMLDivElement) {
+		elemCarousel = node;
+		return () => {
+			elemCarousel = undefined;
+		};
+	}
 	const unsplashIds = [
 		'vjUokUWbFOs',
 		'1aJuPtQJX_I',
@@ -17,11 +26,12 @@
 		'DSCF0130',
 		'DSCF0132',
 		'DSCF0134'
-	];
+	] as const;
 
 	const colNum = galleryIds.length < 13 ? galleryIds.length : 12;
 
 	function carouselLeft(): void {
+		if (!elemCarousel) return;
 		const x =
 			elemCarousel.scrollLeft === 0
 				? elemCarousel.clientWidth * elemCarousel.childElementCount // loop
@@ -30,6 +40,7 @@
 	}
 
 	function carouselRight(): void {
+		if (!elemCarousel) return;
 		const x =
 			elemCarousel.scrollLeft === elemCarousel.scrollWidth - elemCarousel.clientWidth
 				? 0 // loop
@@ -38,21 +49,22 @@
 	}
 
 	function carouselThumbnail(index: number) {
+		if (!elemCarousel) return;
 		elemCarousel.scroll(elemCarousel.clientWidth * index, 0);
 	}
 </script>
 
 <div class="card p-4 grid grid-cols-[auto_1fr_auto] gap-4 items-center shadow-lg">
 	<!-- Button: Left -->
-	<button type="button" class="btn-icon variant-filled shadow-md" on:click={carouselLeft} aria-label="left button">
-		<i class="fa-solid fa-arrow-left" aria-hidden="true"/>
+	<button type="button" class="btn-icon preset-filled shadow-md" onclick={carouselLeft} aria-label="left button">
+		<i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
 	</button>
 	<!-- Full Images -->
-	<div bind:this={elemCarousel} class="snap-x snap-mandatory scroll-smooth flex overflow-x-auto">
-		{#each galleryIds as gId}
+	<div {@attach bindCarousel} class="snap-x snap-mandatory scroll-smooth flex overflow-x-auto">
+		{#each galleryIds as gId (gId)}
 			<img
-				class="snap-center w-[1024px] rounded-container-token"
-				src="/pictures/small/{gId}.jpg"
+				class="snap-center w-[1024px] rounded-container"
+				src={asset(`pictures/small/${gId}.jpg`)}
 				alt={gId}
 				loading="lazy"
 				height="768"
@@ -61,18 +73,18 @@
 		{/each}
 	</div>
 	<!-- Button: Right -->
-	<button type="button" class="btn-icon variant-filled shadow-md" on:click={carouselRight} aria-label="right button">
-		<i class="fa-solid fa-arrow-right" aria-hidden="true"/>
+	<button type="button" class="btn-icon preset-filled shadow-md" onclick={carouselRight} aria-label="right button">
+		<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 	</button>
 </div>
 
 <!-- <div class="card my-3 p-4 grid grid-cols-7 gap-4 shadow-lg"> -->
 <div class="card my-3 p-4 grid grid-cols-{colNum} gap-4 shadow-lg">
-	{#each galleryIds as gId, i}
-		<button type="button" on:click={() => carouselThumbnail(i)}>
+	{#each galleryIds as gId, i (gId)}
+		<button type="button" onclick={() => carouselThumbnail(i)}>
 			<img
-				class="rounded-container-token"
-				src="/pictures/small/{gId}.jpg"
+				class="rounded-container"
+				src={asset(`pictures/small/${gId}.jpg`)}
 				alt={gId}
 				loading="lazy"
 				height="256"
@@ -91,7 +103,7 @@
 	<div bind:this={elemCarousel} class="snap-x snap-mandatory scroll-smooth flex overflow-x-auto">
 		{#each unsplashIds as unsplashId}
 			<img
-				class="snap-center w-[1024px] rounded-container-token"
+				class="snap-center w-[1024px] rounded-container"
 				src="https://source.unsplash.com/{unsplashId}/1024x768"
 				alt={unsplashId}
 				loading="lazy"
@@ -108,7 +120,7 @@
 	{#each unsplashIds as unsplashId, i}
 		<button type="button" on:click={() => carouselThumbnail(i)}>
 			<img
-				class="rounded-container-token"
+				class="rounded-container"
 				src="https://source.unsplash.com/{unsplashId}/256x256"
 				alt={unsplashId}
 				loading="lazy"

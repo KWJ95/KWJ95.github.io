@@ -1,25 +1,42 @@
-<script>
-	import '../app.postcss';
-	import '@skeletonlabs/skeleton/styles/skeleton.css';
-	import '@skeletonlabs/skeleton/themes/theme-skeleton.css';
-	import { base } from '$app/paths';
-	import { LightSwitch, TabGroup, TabAnchor, Tab } from '@skeletonlabs/skeleton';
-	import { page } from '$app/stores';
-	import { Modal } from '@skeletonlabs/skeleton';
+<script lang="ts">
+	import '../app.css';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { Tabs } from '@skeletonlabs/skeleton-svelte';
+	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import LightSwitch from '#lib/LightSwitch.svelte';
+
+	let { children } = $props();
+
+	const current = $derived.by(() => {
+		if (page.route.id === '/about') return 'about';
+		if (page.route.id === '/showcase') return 'showcase';
+		return 'home';
+	});
 </script>
 
-<Modal />
+<div class="flex flex-wrap items-center justify-center gap-4 py-2">
+	<Tabs value={current}>
+		<Tabs.List>
+			<Tabs.Trigger value="home">
+				{#snippet element(attributes)}
+					<a {...attributes as HTMLAnchorAttributes} href={resolve('/')}>Home</a>
+				{/snippet}
+			</Tabs.Trigger>
+			<Tabs.Trigger value="about">
+				{#snippet element(attributes)}
+					<a {...attributes as HTMLAnchorAttributes} href={resolve('/about')}>About</a>
+				{/snippet}
+			</Tabs.Trigger>
+			<Tabs.Trigger value="showcase">
+				{#snippet element(attributes)}
+					<a {...attributes as HTMLAnchorAttributes} href={resolve('/showcase')}>Showcase</a>
+				{/snippet}
+			</Tabs.Trigger>
+			<Tabs.Indicator />
+		</Tabs.List>
+	</Tabs>
+	<LightSwitch />
+</div>
 
-<TabGroup justify="justify-center" flex="flex-1 lg:flex-none">
-	<TabAnchor href="{base}/" selected={$page.url.pathname == '/'}>Home</TabAnchor>
-	<TabAnchor href="{base}/about" selected={$page.url.pathname == '/about/'}>About</TabAnchor>
-	<TabAnchor href="{base}/showcase" selected={$page.url.pathname == '/showcase/'}
-		>Showcase</TabAnchor
-	>
-	<Tab group="" name="lightswitch" value="null" active="not-active">
-		<LightSwitch />
-	</Tab>
-</TabGroup>
-<body>
-	<slot />
-</body>
+{@render children()}

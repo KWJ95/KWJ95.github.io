@@ -12,4 +12,4 @@ export const time = readable(new Date(), function start(set) {
 
 const start: Date = new Date();
 
-export const elapsed = derived(time, ($time) => Math.round(($time - start) / 1000));
+export const elapsed = derived(time, ($time) => Math.round(($time.getTime() - start.getTime()) / 1000));

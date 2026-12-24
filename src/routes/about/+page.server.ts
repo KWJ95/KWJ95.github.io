@@ -1,5 +1,5 @@
 import { skillsets, hobbies } from './data';
-import { lists } from '$lib/index';
+import { lists } from '#lib/index.ts';
 
 export function load() {
     return {
