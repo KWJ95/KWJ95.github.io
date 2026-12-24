@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { PageServerData } from './$types';
-	import { m } from '$lib/paraglide/messages.js';
+	import type { PageServerData } from './$types.js';
+	import { m } from '#lib/paraglide/messages.js';
 
 	let { data }: { data: PageServerData } = $props();
 </script>
@@ -27,7 +27,7 @@
 				{m.user_id_statement({ userId: data.user.id })}
 			</p>
 
-			<form method="post" action="?/logout" use:enhance class="w-full">
+			<form method="post" action="?/logout" {@attach enhance()} class="w-full">
 				<button
 					class="btn-primary w-full"
 				>

@@ -1,15 +1,14 @@
 <script lang="ts">
 	import '../app.css';
-	import { setLocale } from '$lib/paraglide/runtime';
-	import { m } from '$lib/paraglide/messages.js';
-	import { page } from '$app/state';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-	import AppSidebar from '$lib/components/app-sidebar.svelte';
+	import { setLocale, type Locale } from '#lib/paraglide/runtime.js';
+	import { m } from '#lib/paraglide/messages.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import AppSidebar from '#lib/components/app-sidebar.svelte';
 
 	let { children } = $props();
 
 	// Available languages
-	const languages = [
+	const languages: { code: Locale; name: string }[] = [
 		{ code: 'en', name: 'English' },
 		{ code: 'es', name: 'Español' },
 		{ code: 'de', name: 'Deutsch' },
@@ -30,7 +29,7 @@
 		isLangMenuOpen = !isLangMenuOpen;
 	}
 
-	function changeLanguage(langCode: string) {
+	function changeLanguage(langCode: Locale) {
 		setLocale(langCode);
 		isLangMenuOpen = false;
 	}
@@ -80,7 +79,7 @@
 									<div
 										class="ring-opacity-5 absolute top-10 right-0 z-50 mt-2 w-48 rounded-md bg-white py-1 shadow-lg ring-1 ring-black"
 									>
-										{#each languages as language}
+										{#each languages as language (language.code)}
 											<button
 												onclick={() => changeLanguage(language.code)}
 												class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600"
@@ -157,7 +156,7 @@
 									{m.getLanguage?.() || 'Language'}
 								</p>
 								<div class="mt-2 space-y-1">
-									{#each languages as language}
+									{#each languages as language (language.code)}
 										<button
 											onclick={() => changeLanguage(language.code)}
 											class="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600"

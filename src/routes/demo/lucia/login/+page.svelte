@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { ActionData } from './$types';
-	import { m } from '$lib/paraglide/messages.js';
+	import type { ActionData } from './$types.js';
+	import { m } from '#lib/paraglide/messages.js';
 
 	let { form }: { form: ActionData } = $props();
 </script>
@@ -14,7 +14,7 @@
 			{m.login()}<span class="mx-2 text-gray-400">/</span>{m.register()}
 		</h1>
 
-		<form method="post" action="?/login" use:enhance class="space-y-5">
+		<form method="post" action="?/login" {@attach enhance()} class="space-y-5">
 			<div>
 				<label for="username" class="mb-2 block text-sm font-medium text-gray-700">
 					{m.username()}

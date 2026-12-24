@@ -10,5 +10,5 @@ describe('sum test', () => {
 describe('show env', () => {
 	it('show env', () => {
 		expect(env.DATABASE_URL).toBe('file:local.db');
-	})	
+	});
 });

@@ -8,8 +8,8 @@ export default defineConfig({
 	workers: process.env.CI ? 1 : undefined,
 	reporter: 'html',
 	use: {
-		baseURL: 'http://localhost:5173',
-		trace: 'on-first-retry',
+		baseURL: 'http://localhost:4173',
+		trace: 'on-first-retry'
 	},
 	webServer: {
 		command: 'npm run build && npm run preview',
@@ -17,14 +17,14 @@ export default defineConfig({
 		reuseExistingServer: !process.env.CI,
 		env: {
 			// Add your test database URL here
-			DATABASE_URL: 'libsql://your-test-database-url-here',
-		},
+			DATABASE_URL: 'file:local.db'
+		}
 	},
 	projects: [
 		{
 			name: 'chromium',
-			use: { ...devices['Desktop Chrome'] },
-		},
+			use: { ...devices['Desktop Chrome'] }
+		}
 		// Add other browser configurations as needed
-	],
+	]
 });

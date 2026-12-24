@@ -1,6 +1,6 @@
-import * as auth from '$lib/server/auth';
+import * as auth from '#lib/server/auth.js';
 import { fail, redirect } from '@sveltejs/kit';
-import type { Actions, PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types.js';
 
 export const load: PageServerLoad = async (event) => {
 	if (!event.locals.user) {

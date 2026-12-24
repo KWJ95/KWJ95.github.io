@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
 	const items = [
 		{
@@ -33,7 +33,7 @@
 							{#snippet child({ props })}
 								<a href={item.url} {...props}>
 									<!-- <item?.icon /> -->
-                   {item.title}
+									{item.title}
 								</a>
 							{/snippet}
 						</Sidebar.MenuButton>
