@@ -1,13 +1,12 @@
 <script>
-	let flipped = false;
+	let flipped = $state(false);
 </script>
 
 <div class="container">
 	Flip the card
 	<button
-		class="card shadow-2xl"
-		class:flipped={flipped}
-		on:click={() => flipped = !flipped}
+		class={['card shadow-2xl', { flipped }]}
+		onclick={() => (flipped = !flipped)}
 	>
 		<div class="front">
 			<span class="symbol">♠</span>

@@ -1,18 +1,22 @@
-<script>
-	import { Avatar } from '@skeletonlabs/skeleton';
+<script lang="ts">
+	import { asset } from '$app/paths';
+	import { Avatar } from '@skeletonlabs/skeleton-svelte';
 
-	export let data;
+	let { data } = $props();
 
 	const startingDate = new Date('2022-06-01');
 	const currentDate = new Date();
-	const timeDiff = currentDate - startingDate;
+	const timeDiff = currentDate.getTime() - startingDate.getTime();
 	const yearElapsed = timeDiff / (1000 * 60 * 60 * 24 * 365.25);
 	const expYear = yearElapsed.toFixed(1);
 </script>
 
 <svelte:head>
-  <title>Koo Wei Jie's Portfolio</title>
-  <meta name="main page" content="Introduction page for the page owner as an software engineer with affiliate links." />
+	<title>Koo Wei Jie's Portfolio</title>
+	<meta
+		name="main page"
+		content="Introduction page for the page owner as an software engineer with affiliate links."
+	/>
 </svelte:head>
 
 <div class="container mx-auto mt-8">
@@ -24,13 +28,14 @@
 				>Jack Koo</span
 			>
 		</h1>
-		<span class="!border-l-2 divider-vertical invisible md:h-32 md:visible" />
+		<hr class="vr mx-4 hidden md:block md:h-32" />
 		<div class="grow md:grow-0 grid justify-center">
-			<Avatar src="#" initials="KWJ" width="w-32" rounded="rounded-full" />
+			<Avatar class="size-32">
+				<Avatar.Fallback>KWJ</Avatar.Fallback>
+			</Avatar>
 		</div>
 	</div>
 	<br />
-	<!-- <h1 class="h1">Hello {data.visited ? 'friend' : 'stranger'}!</h1> -->
 	<h1 class="h1">I'm a software engineer specialized in web development.</h1>
 	<br />
 	<h4 class="h4">
@@ -40,18 +45,17 @@
 	</h4>
 
 	<a
-		href="/docs/my_resume(CV).docx"
+		href={asset('docs/my_resume(CV).docx')}
 		download="Koo_Wei_Jie_CV"
-		type="button"
-		class="btn btn-lg variant-filled my-5 shadow-md"
+		class="btn btn-lg preset-filled my-5 shadow-md"
 	>
 		Get my CV
 	</a>
 
-	<div class="logo-cloud shadow-md grid-cols-1 lg:!grid-cols-3 gap-0.5 my-3">
-		{#each data.externalLinks as links}
-			<a class="logo-item variant-soft" href={links.src} target="_blank" rel="noreferrer">
-				<i class="{links.icon} text-2xl" />
+	<div class="grid grid-cols-1 lg:grid-cols-3 gap-0.5 my-3 shadow-md">
+		{#each data.externalLinks as links (links.src)}
+			<a class="card preset-tonal flex items-center gap-3 p-4" href={links.src} target="_blank" rel="noreferrer">
+				<i class="{links.icon} text-2xl"></i>
 				<span>{links.text}</span>
 			</a>
 		{/each}
@@ -60,7 +64,7 @@
 	<p>
 		Build using sveltekit with static site generation in addition with other libraries. Visit <a
 			class="anchor"
-			href="https://kit.svelte.dev">kit.svelte.dev</a
+			href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a
 		> to read the documentation
 	</p>
 </div>
